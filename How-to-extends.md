@@ -74,8 +74,44 @@ public class Model implements DelimetedModel {
     ...
 }
 ```
+4. Create custom field chain:
+```java
+public class CustomFieldDelimitedChain<T, U extends DelimetedModel> implements DelimitedChain<T, U> {
+    private DelimitedChain<T, U> next = null;
 
+    public CustomFieldDelimitedChain(final DelimitedChain<T, U> next) {
+        this.next = next;
+    }
 
+    public CustomFieldDelimitedChain() {
+        this.next = null;
+    }
+
+    @Override
+    public void execute(final Annotation annotation, 
+                        final Field field, 
+                        final List<T> data, 
+                        final U tuple) throws Exception {
+        if (annotation instanceof DelimitedField) {
+            final DelimitedField fieldAnnotation = (DelimitedField) annotation;
+            Objects.requireNonNull(fieldAnnotation);
+
+            final Class<? extends TypeTransform> clazzTransform = fieldAnnotation.transform();
+            final TypeTransform transform = CustomTypeTransformFactory.get(clazzTransform);
+            Objects.requireNonNull(transform);
+
+            final Integer index = fieldAnnotation.index();
+
+            final Object setData = transform.transform(data.get(index));
+            {
+                ReflectionUtil.setFieldValue(field, tuple, setData);
+            }
+        } else if (Objects.nonNull(next)) {
+            next.execute(annotation, field, data, tuple);
+        }
+    }
+}
+```
 
 
 
