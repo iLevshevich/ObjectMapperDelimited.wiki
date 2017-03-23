@@ -24,7 +24,8 @@ public class CustomTransform implements TypeTransform {
     private static final String NO_DATA = "No";
 
     @Override
-    public Object transform(Object value, String... parameters) throws Exception {
+    public Object transform(final Object value, 
+                            final String... parameters) throws Exception {
         final String data = ToString.cast(value);
         if(Objects.isNull(data) ||
                 data.isEmpty()){
@@ -33,7 +34,7 @@ public class CustomTransform implements TypeTransform {
 
         if(data.equalsIgnoreCase(YES_DATA)){
             return 1;
-        } else if(data.equalsIgnoreCase(YES_DATA)){
+        } else if(data.equalsIgnoreCase(NO_DATA)){
             return 0;
         } else {
             throw new Exception();
@@ -150,6 +151,20 @@ public class CustomTextDelimitedStrategy<T, U extends DelimetedModel> implements
     }
 }
 ```
-
+6. Create mapper:
+```java
+final DelimitedObjectMapper<String, Model> mapper = new TextDelimitedBuilder<Model>()
+                .clazz(Model.class)
+                .instance(Model::new)
+                .split((line, delimiter) -> Arrays.asList(line.split(Pattern.quote(delimiter), -1)))
+                .strategy(new CustomTextDelimitedStrategy<>())
+                .build();
+```
+7. Mapping:
+```java
+final String line = "Yes;No";
+final List<String> data = Collections.singletonList(line);
+final List<Model> result = mapper.map(data);
+```
 
 
