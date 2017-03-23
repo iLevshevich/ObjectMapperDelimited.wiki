@@ -50,3 +50,5 @@ For example:
 
 ...
 ```
+
+### [Simple test](https://github.com/iLevshevich/ObjectMapperDelimited/tree/master/src/test/java)
