@@ -35,7 +35,10 @@ final DelimitedObjectMapper<String, DelimitedModelTest> mapper =
 
 ...
 ```
-
+> 1. _Method "clazz" takes "Class<? extends DelimetedModel>" of model_
+> 1. _Method "instance" takes "Supplier\<T extends DelimetedModel\>" - how a concrete instance is been created_
+> 1. _Method "split" takes "BiFunction<String, String, List\<String\>>" - how to process the current data line_
+> 1. _Method "strategy" takes handler object of concrete processing data strategy_
 
 #### _Call a method "map" for object mapping:_
 
