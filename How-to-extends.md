@@ -41,3 +41,43 @@ public class CustomTransform implements TypeTransform {
     }
 }
 ```
+2. Create custom transform factory:
+```java
+public class CustomTypeTransformFactory {
+    private static final Map<Class<?>, TypeTransform> container = new HashMap<>();
+
+    static {
+        container.put(CustomTransform.class, new CustomTransform());
+    }
+
+    public static TypeTransform get(final Class<?> key) {
+        final TypeTransform transform = container.get(key);
+        if(Objects.isNull(transform)){
+            return TypeTransformFactory.get(key);
+        }
+        return transform;
+    }
+}
+```
+3. Transform the model:
+```java
+@DelimitedRecord
+public class Model implements DelimetedModel {
+    ...
+
+    @DelimitedField(index = 0, transform = CustomTransform.class)
+    private Integer _1;
+
+    @DelimitedField(index = 1, transform = CustomTransform.class)
+    private Integer _2;
+
+    ...
+}
+```
+
+
+
+
+
+
+
