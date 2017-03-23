@@ -112,8 +112,44 @@ public class CustomFieldDelimitedChain<T, U extends DelimetedModel> implements D
     }
 }
 ```
+5. Create custom strategy:
+```java
+public class CustomTextDelimitedStrategy<T, U extends DelimetedModel> implements DelimitedStrategy<T, U> {
+    private final DelimitedChain<T, U> chain =
+            new BigDecimalDelimitedChain<>(
+              new BigIntegerDelimitedChain<>(
+                new BooleanDelimitedChain<>(
+                  new DateDelimitedChain<>(
+                    new DoubleDelimitedChain<>(
+                      new FloatDelimitedChain<>(
+                        new IntegerDelimitedChain<>(
+                          new LongDelimitedChain<>(
+                            new StringDelimitedChain<>(
+                              new CustomFieldDelimitedChain<>())))))))));
 
+    @Override
+    public U execute(final List<T> data, 
+                     final Supplier<U> instance, 
+                     final Class<? extends DelimetedModel> clazzModel) throws Exception {
+        final U tuple = instance.get();
+        {
+            final List<Field> fields = Arrays.asList(clazzModel.getDeclaredFields());
+            for (Field field : fields) {
+                final List<Annotation> annotations = Arrays.asList(field.getAnnotations());
+                final Annotation annotation = annotations.stream()
+                        .filter(item -> Objects.nonNull(item.annotationType().getAnnotation(Delimited.class)))
+                        .findFirst()
+                        .orElse(null);
 
+                if (Objects.nonNull(annotation)) {
+                    chain.execute(annotation, field, data, tuple);
+                }
+            }
+        }
+        return tuple;
+    }
+}
+```
 
 
 
