@@ -1,0 +1,35 @@
+### For using:
+#### _Create model and mark fields by annotations @DelimitedRecord:_
+> _You can specify a concrete delimiter for annotation, delimiter by default ";"_
+
+For example: 
+```java
+`@DelimitedRecord(delimiter = "|")`
+`public class DelimitedModelTest implements DelimetedModel {`
+    ...
+
+    `@BigDecimalDelimitedField(index = 0)`
+    `private BigDecimal _0;`
+
+    ...
+`}`
+```
+> 1. _Model must implements interface DelimetedModel_
+> 1. _Model must be mark annotation @DelimitedRecord_
+> 1. _Model contains fields have a mark annotation @DelimitedField or more concrete from packet "extra"_
+
+#### _Create object mapper:_
+
+For example:
+```java
+`final DelimitedObjectMapper<String, DelimitedModelTest> mapper = new TextDelimitedBuilder<DelimitedModelTest>()`
+                `.clazz(DelimitedModelTest.class)`
+                `.instance(DelimitedModelTest::new)`
+                `.split((line, delimiter) -> Arrays.asList(line.split(Pattern.quote(delimiter), -1)))`
+                `.strategy(new TextDelimitedStrategy<>())`
+                `.build();`
+```
+
+
+
+#### _Call a method "map" for object mapping:_
