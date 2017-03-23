@@ -17,7 +17,8 @@ public class DelimitedModelTest implements DelimetedModel {
 > 1. _Model must implements interface DelimetedModel_
 > 1. _Model must be mark annotation @DelimitedRecord_
 > 1. _Model contains fields have a mark annotation @DelimitedField or more concrete from packet "extra"_
-> 1. _In the annotation @DelimitedField must been transfer the index of the line after parsing_
+> 1. _In the mark annotation must been transfer the index of the line after parsing_
+> 1. _In the annotation @DelimitedField must been transfer the transform for data processing_
 
 #### _Create object mapper:_
 
