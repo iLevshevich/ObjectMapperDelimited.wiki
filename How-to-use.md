@@ -1,4 +1,21 @@
 ### For using:
+#### _Add the library path in pom.xml:_
+
+    <repositories>
+        <repository>
+            <id>jcenter</id>
+            <url>http://jcenter.bintray.com</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>github.ilevshevich.objectmapper</groupId>
+            <artifactId>objectmapper-delimited</artifactId>
+            <version>1.0.1</version>
+        </dependency>
+    </dependencies>
+
 #### _Create model and mark fields by annotations @DelimitedRecord:_
 > _You can specify a concrete delimiter for annotation, delimiter by default ";"_
 
